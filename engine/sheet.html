@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Character sheet</title>
+<!-- texts come from hero.js, pictures from kit.py --sheet; make.ps1 -Sheet does both -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;position:relative;font-family:"Chakra Petch",Bahnschrift,"Segoe UI",sans-serif;color:#dff7f1;background:linear-gradient(#ffffff0d 1px,#0000 1px) 0 0/100% 20px,linear-gradient(90deg,#ffffff0d 1px,#0000 1px) 0 0/20px 100%,linear-gradient(#ffffff17 1px,#0000 1px) 0 0/100% 100px,linear-gradient(90deg,#ffffff17 1px,#0000 1px) 0 0/100px 100%,radial-gradient(circle at 48% 45%,#17525a,#0a2c34 75%)}
+body>*{position:absolute}small{display:block}img{object-fit:contain}
+.fr{left:18px;top:18px;width:1564px;height:864px;border:2px solid #7fe3d088}.p{color:#b5d8d0;line-height:1.45;text-wrap:balance}
+.line{filter:invert(1) sepia(1) hue-rotate(110deg) saturate(2.2) contrast(1.5) brightness(1.25);mix-blend-mode:screen}
+.box{border:1.6px solid #7fe3d088}.box img{position:absolute;inset:12px 12px 32px;width:calc(100% - 24px);height:calc(100% - 44px)}.box span{position:absolute;left:12px;bottom:8px;font-size:15px;color:#ffcf7a}.v{font-size:16px;color:#7fe3d0;text-align:center}
+</style></head><body><script src="hero.js"></script><script>
+const H = HERO, L = '#7fe3d0', at = (l, t, s, c = '', k = '') => `<div class="${k}" style="left:${l}px;top:${t}px;${s}">${c}</div>`;
+const B = 'fill="none" stroke="var(--b)" stroke-width="5" stroke-linecap="round"';
+const ICON = {                                       // one icon per move
+  slam: `<path d="M45 10h10v40l12-2-17 24-17-24 12 2z"/><path ${B} d="M14 82h72M26 72l-8-10M74 72l8-10"/>`,
+  sweep: `<path d="M14 60C22 26 58 12 86 26 60 28 40 42 34 70z"/><path ${B} d="M44 80c4-20 18-32 40-36"/>`,
+  raise: '<path d="M56 6L26 52h20L38 94l36-52H54z"/><circle cx="22" cy="24" r="6" fill="var(--b)"/><circle cx="80" cy="74" r="6" fill="var(--b)"/>',
+  spin: `<path d="M50 12a38 38 0 1 1-36 26l12 4a26 26 0 1 0 24-18v12L30 18 50 0z"/><circle cx="50" cy="50" r="9" fill="var(--b)"/>`,
+  ultimate: '<path d="M50 4l12 28 30-6-18 24 18 24-30-6-12 28-12-28-30 6 18-24L8 26l30 6z"/><circle cx="50" cy="50" r="11" fill="var(--b)"/>' };
+let o = '<div class="fr"></div>' + at(44, 32, 'font-size:68px;font-weight:700;line-height:1;white-space:nowrap', H.name) + at(46, 112, 'width:410px;font-size:18px', H.intro, 'p') + at(46, 604, 'width:430px;font-size:17px', H.about, 'p');
+['front', 'side'].forEach((n, i) => { o += `<img class="line" src="line_${n}.png" style="left:${44 + i * 232}px;top:226px;width:220px;height:330px">` + at(44 + i * 232, 564, 'width:220px', n, 'v'); });
+o += at(600, 676, 'width:520px;height:32px;background:radial-gradient(closest-side,#0009,#0000)') + '<img src="hero.png" style="left:520px;top:60px;width:700px;height:634px">';
+H.items.slice(0, 3).forEach((n, i) => { const b = [[1284, 44, 272, 316], [1284, 372, 272, 150], [1284, 534, 272, 150]][i]; o += at(b[0], b[1], `width:${b[2]}px;height:${b[3]}px`, `<img src="item${i}.png"><span>${n}</span>`, 'box'); });
+o += at(18, 712, 'width:1564px;height:170px;background:#07232acc;border:2px solid #7fe3d088');
+H.skills.forEach((s, i) => { const u = i == 4, x = 44 + i * 292 + (u ? 6 : 0), z = u ? 92 : 72;
+  if (i) o += at(x - 18, 712, `width:1.6px;height:170px;background:${L}66`);
+  o += `<svg style="left:${x - 4}px;top:730px;color:${u ? '#ffcf7a' : '#dff7f1'};--b:${u ? '#ff8a5c' : L}" fill="currentColor" width="${z}" height="${z}" viewBox="-4 -4 108 108">${ICON[s[2]] || ICON.slam}</svg>`
+    + at(x + (u ? 104 : 82), 732, `width:${u ? 210 : 184}px;font-size:24px;font-weight:700;line-height:1.05;color:${u ? '#ffcf7a' : '#dff7f1'}`, (u ? '<small style="font-size:15px;font-weight:600">Ultimate</small>' : '') + s[0])
+    + at(u ? x + 104 : x, u ? 784 : 812, `width:${u ? 230 : 252}px;font-size:15.5px;line-height:1.35`, s[1], 'p'); });
+o += at(1284, 689, 'width:272px;text-align:right;font-size:14px;color:#7fe3d0', H.handle);
+document.body.innerHTML = o;
+</script></body></html>
